@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Okoth Stephen Ochieng' — Biomedical Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f0d;
+    --bg2: #111a14;
+    --bg3: #162019;
+    --accent: #3ecf7a;
+    --accent2: #1a7a45;
+    --accent-dim: rgba(62,207,122,0.12);
+    --accent-border: rgba(62,207,122,0.25);
+    --text: #e8f5ed;
+    --text2: #8aab96;
+    --text3: #4d7060;
+    --border: rgba(255,255,255,0.07);
+    --card: #111a14;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.2; }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(62,207,122,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(62,207,122,0.015) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 6%;
+    background: rgba(10,15,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+    color: var(--accent); letter-spacing: 0.03em; text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--text2); text-decoration: none; font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    padding: 0.5rem 1.4rem; border: 1px solid var(--accent);
+    color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: 0.82rem; text-decoration: none; letter-spacing: 0.06em;
+    text-transform: uppercase; transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+  section { position: relative; z-index: 1; }
+
+  #hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 8rem 6% 5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center; }
+  .hero-tag {
+    display: inline-block; padding: 0.35rem 1rem;
+    background: var(--accent-dim); border: 1px solid var(--accent-border);
+    color: var(--accent); font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 800;
+    color: var(--text); margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-subtitle {
+    font-size: 1.15rem; color: var(--text2); margin-bottom: 1.5rem;
+    font-weight: 300; animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-bio {
+    font-size: 1rem; color: var(--text2); max-width: 520px;
+    margin-bottom: 2.5rem; line-height: 1.8;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.8s 0.35s ease both; }
+  .btn-primary {
+    padding: 0.85rem 2rem; background: var(--accent); color: var(--bg);
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem;
+    text-decoration: none; letter-spacing: 0.04em; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: #5aff96; }
+  .btn-outline {
+    padding: 0.85rem 2rem; border: 1px solid var(--border);
+    color: var(--text2); font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: 0.9rem; text-decoration: none; letter-spacing: 0.04em;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-avatar {
+    width: 260px; height: 320px; position: relative;
+    animation: fadeUp 0.8s 0.1s ease both;
+    flex-shrink: 0;
+  }
+  .avatar-placeholder {
+    width: 100%; height: 100%; background: var(--bg3);
+    border: 1px solid var(--accent-border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.5rem;
+  }
+  .avatar-initials {
+    font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+    color: var(--accent);
+  }
+  .avatar-name-small { font-size: 0.75rem; color: var(--text3); letter-spacing: 0.1em; }
+  .hero-avatar::after {
+    content: ''; position: absolute;
+    bottom: -12px; right: -12px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--accent-border); z-index: -1;
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 2.5rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 0.78rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .section-wrap { max-width: 1100px; margin: 0 auto; padding: 6rem 6%; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-eyebrow {
+    font-size: 0.75rem; font-weight: 500; color: var(--accent);
+    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .section-title-big {
+    font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; color: var(--text);
+  }
+  .section-line {
+    width: 40px; height: 3px; background: var(--accent); margin-top: 1rem;
+  }
+
+  #skills { border-bottom: 1px solid var(--border); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .skill-group-title {
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text3); margin-bottom: 1.2rem; font-weight: 500;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .skill-tag {
+    padding: 0.45rem 1rem; border: 1px solid var(--accent-border);
+    background: var(--accent-dim); color: var(--accent);
+    font-size: 0.83rem; font-weight: 500; transition: all 0.2s;
+  }
+  .skill-tag:hover { background: var(--accent); color: var(--bg); }
+  .skill-tag.soft {
+    border-color: var(--border); background: transparent; color: var(--text2);
+  }
+  .skill-tag.soft:hover { border-color: var(--accent); color: var(--accent); }
+  .lang-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
+  .lang-pill {
+    padding: 0.3rem 0.9rem; background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text2); font-size: 0.8rem;
+  }
+
+  #experience { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .exp-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    padding: 2rem 2.5rem; position: relative;
+    transition: border-color 0.2s;
+  }
+  .exp-card:hover { border-color: var(--accent-border); }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--accent);
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+  .exp-role { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+  .exp-company { color: var(--accent); font-size: 0.95rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .exp-date {
+    font-size: 0.78rem; color: var(--text3); letter-spacing: 0.06em;
+    padding: 0.3rem 0.8rem; border: 1px solid var(--border); white-space: nowrap;
+  }
+  .exp-desc { color: var(--text2); font-size: 0.95rem; line-height: 1.75; }
+
+  #projects { border-bottom: 1px solid var(--border); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2rem; position: relative; overflow: hidden; transition: all 0.25s;
+  }
+  .project-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--accent); transform: scaleX(0);
+    transform-origin: left; transition: transform 0.3s;
+  }
+  .project-card:hover { border-color: var(--accent-border); transform: translateY(-4px); }
+  .project-card:hover::after { transform: scaleX(1); }
+  .proj-num {
+    font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800;
+    color: var(--accent-border); margin-bottom: 1rem; user-select: none;
+  }
+  .proj-name { font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 0.6rem; }
+  .proj-desc { color: var(--text2); font-size: 0.9rem; margin-bottom: 1.2rem; line-height: 1.7; }
+  .proj-tech-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .proj-tech-tag {
+    font-size: 0.75rem; padding: 0.25rem 0.7rem;
+    background: var(--bg2); border: 1px solid var(--border); color: var(--text3);
+    letter-spacing: 0.04em;
+  }
+  .proj-links { display: flex; gap: 1rem; }
+  .proj-link {
+    font-size: 0.8rem; color: var(--accent); text-decoration: none;
+    font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    border-bottom: 1px solid var(--accent-border); padding-bottom: 1px;
+    transition: border-color 0.2s;
+  }
+  .proj-link:hover { border-color: var(--accent); }
+  .proj-link.disabled { color: var(--text3); border-color: transparent; pointer-events: none; }
+
+  #education { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .edu-card {
+    background: var(--bg3); border: 1px solid var(--border); padding: 1.75rem;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: var(--accent-border); }
+  .edu-icon {
+    width: 40px; height: 40px; background: var(--accent-dim);
+    border: 1px solid var(--accent-border); display: flex; align-items: center;
+    justify-content: center; margin-bottom: 1.2rem; font-size: 1.1rem;
+  }
+  .edu-degree { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
+  .edu-school { font-size: 0.88rem; color: var(--accent); margin-bottom: 0.3rem; }
+  .edu-year { font-size: 0.78rem; color: var(--text3); letter-spacing: 0.06em; }
+  .cert-box {
+    margin-top: 2rem; padding: 1.25rem 1.75rem;
+    background: var(--accent-dim); border: 1px solid var(--accent-border);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .cert-badge { font-size: 1.4rem; flex-shrink: 0; }
+  .cert-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text3); margin-bottom: 0.2rem; }
+  .cert-name { font-size: 0.95rem; font-weight: 600; color: var(--accent); }
+
+  #blog { border-bottom: 1px solid var(--border); }
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .blog-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 1.75rem; transition: all 0.25s; cursor: pointer;
+  }
+  .blog-card:hover { border-color: var(--accent-border); transform: translateY(-3px); }
+  .blog-tag {
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.75rem; font-weight: 600;
+  }
+  .blog-title { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.6rem; line-height: 1.4; }
+  .blog-excerpt { font-size: 0.88rem; color: var(--text2); line-height: 1.65; margin-bottom: 1.2rem; }
+  .blog-footer { display: flex; justify-content: space-between; align-items: center; }
+  .blog-date { font-size: 0.75rem; color: var(--text3); }
+  .blog-read { font-size: 0.75rem; color: var(--accent); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  #contact { background: var(--bg2); border-top: 1px solid var(--border); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+  .contact-info h3 { font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: 1rem; }
+  .contact-info p { color: var(--text2); font-size: 0.95rem; margin-bottom: 2rem; line-height: 1.75; }
+  .contact-detail { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .contact-detail-icon { color: var(--accent); font-size: 1rem; width: 18px; text-align: center; flex-shrink: 0; }
+  .contact-detail a, .contact-detail span { color: var(--text2); text-decoration: none; font-size: 0.9rem; }
+  .contact-detail a:hover { color: var(--accent); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.78rem; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+  .form-group input, .form-group textarea {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    padding: 0.8rem 1rem; outline: none; transition: border-color 0.2s; resize: vertical;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 130px; }
+  .btn-submit {
+    padding: 0.9rem 2rem; background: var(--accent); color: var(--bg);
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem;
+    letter-spacing: 0.04em; cursor: pointer; border: none; align-self: flex-start;
+    transition: background 0.2s;
+  }
+  .btn-submit:hover { background: #5aff96; }
+
+  footer {
+    padding: 2rem 6%; display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border); position: relative; z-index: 1;
+  }
+  .footer-copy { font-size: 0.8rem; color: var(--text3); }
+  .footer-copy span { color: var(--accent); }
+  .back-top {
+    font-size: 0.78rem; color: var(--text3); text-decoration: none;
+    letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; transition: color 0.2s;
+  }
+  .back-top:hover { color: var(--accent); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 5%; }
+    .nav-links { display: none; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-avatar { width: 180px; height: 220px; margin: 0 auto; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">OSO</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">Available for full-time &amp; freelance</div>
+      <h1>Okoth Stephen<br><span>Ochieng'</span></h1>
+      <p class="hero-subtitle">Full-stack Biomedical Engineer · Nairobi, Kenya</p>
+      <p class="hero-bio">I'm a biomedical engineer with 3 years of experience and a product designer with 2 years of experience, building at the intersection of healthcare technology and digital innovation.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Get in touch ↗</a>
+        <a href="#" class="btn-outline" onclick="downloadCV(event)">⬇ Download CV</a>
+        <a href="#projects" class="btn-outline">View Projects</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years Biomedical</div>
+        </div>
+        <div>
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Years Design</div>
+        </div>
+        <div>
+          <div class="stat-num">1</div>
+          <div class="stat-label">AWS Certified</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-avatar">
+      <img src="YOUR_IMAGE_URL" class="hero-avatar-img" alt="Okoth Stephen">
+        <div class="avatar-initials">OSO</div>
+        <div class="avatar-name-small">Okoth Stephen Ochieng'</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">What I work with</div>
+      <h2 class="section-title-big">Skills &amp; Expertise</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid fade-in">
+      <div>
+        <div class="skill-group-title">Technical / Hard Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Sigma</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Adobe XD</span>
+          <span class="skill-tag">Arduino</span>
+          <span class="skill-tag">MCU</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag soft">Team Leadership</span>
+          <span class="skill-tag soft">Problem Solving</span>
+          <span class="skill-tag soft">Biomedical Instrumentation</span>
+          <span class="skill-tag soft">Machining</span>
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <div class="skill-group-title">Languages</div>
+          <div class="lang-row">
+            <span class="lang-pill">English (fluent)</span>
+            <span class="lang-pill">Swahili (native)</span>
+            <span class="lang-pill">French (basic)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Where I've worked</div>
+      <h2 class="section-title-big">Work Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="fade-in">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Biomedical Engineer</div>
+            <div class="exp-company">Johnson and Johnson Biomedical Company</div>
+          </div>
+          <div class="exp-date">Jan 2022 – Present</div>
+        </div>
+        <p class="exp-desc">Led a team of four engineers to build a real-time payment biomedical machine. Reduced team workload by 40% through process automation and system optimisation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">What I've built</div>
+      <h2 class="section-title-big">Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <div class="proj-num">01</div>
+        <div class="proj-name">Digital Sphygmomanometer</div>
+        <p class="proj-desc">An intelligent device that assists in automated blood pressure (BP) measurement, improving accuracy and ease of use in clinical settings.</p>
+        <div class="proj-tech-wrap">
+          <span class="proj-tech-tag">MCU</span>
+          <span class="proj-tech-tag">Arduino</span>
+          <span class="proj-tech-tag">Accelerometer</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link disabled">Live — Coming Soon</a>
+          <a class="proj-link disabled">GitHub — N/A</a>
+        </div>
+      </div>
+      <div class="project-card fade-in" style="transition-delay:0.1s; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; min-height:240px; border-style:dashed;">
+        <div style="font-size:2rem; color:var(--text3); margin-bottom:1rem;">+</div>
+        <div style="color:var(--text3); font-size:0.9rem;">More projects coming soon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">My background</div>
+      <h2 class="section-title-big">Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-grid fade-in">
+      <div class="edu-card">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-degree">BSc Computer Science</div>
+        <div class="edu-school">University of Nairobi</div>
+        <div class="edu-year">2022</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">🔬</div>
+        <div class="edu-degree">Diploma in Biomedical Engineering</div>
+        <div class="edu-school">KMTC</div>
+        <div class="edu-year">2023</div>
+      </div>
+    </div>
+    <div class="cert-box fade-in" style="margin-top:2rem;">
+      <div class="cert-badge">🏅</div>
+      <div>
+        <div class="cert-label">Certification</div>
+        <div class="cert-name">AWS Certified Developer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Thoughts &amp; writing</div>
+      <h2 class="section-title-big">Blog</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="blog-grid fade-in">
+      <div class="blog-card">
+        <div class="blog-tag">Biomedical</div>
+        <div class="blog-title">The Future of Wearable Medical Devices in Africa</div>
+        <p class="blog-excerpt">Exploring how affordable embedded systems and IoT are reshaping patient monitoring across Sub-Saharan Africa.</p>
+        <div class="blog-footer">
+          <span class="blog-date">Coming soon</span>
+          <span class="blog-read">Draft ✍</span>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-tag">Engineering</div>
+        <div class="blog-title">Building a Blood Pressure Monitor from Scratch with Arduino</div>
+        <p class="blog-excerpt">A deep dive into the hardware and software decisions behind the Digital Sphygmomanometer project.</p>
+        <div class="blog-footer">
+          <span class="blog-date">Coming soon</span>
+          <span class="blog-read">Draft ✍</span>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-tag">Design</div>
+        <div class="blog-title">Why Healthcare UX Is Still Getting It Wrong</div>
+        <p class="blog-excerpt">Two years in product design taught me that medical software often prioritises compliance over the people using it daily.</p>
+        <div class="blog-footer">
+          <span class="blog-date">Coming soon</span>
+          <span class="blog-read">Draft ✍</span>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem; font-size:0.85rem; color:var(--text3); text-align:center;">Blog posts will go live soon. Edit the blog cards above to add your real articles.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Let's collaborate</div>
+      <h2 class="section-title-big">Get In Touch</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid fade-in">
+      <div class="contact-info">
+        <h3>Open to opportunities</h3>
+        <p>I'm currently available for full-time roles, freelance projects, and biomedical machining and instrumentation work. Let's build something meaningful together.</p>
+        <div class="contact-detail">
+          <span class="contact-detail-icon">✉</span>
+          <a href="mailto:okothstephen999@gmail.com">okothstephen999@gmail.com</a>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-detail-icon">📞</span>
+          <a href="tel:+254768477160">+254 768 477 160</a>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-detail-icon">📍</span>
+          <span>Nairobi, Kenya</span>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Jane Doe" required>
+          </div>
+          <div class="form-group">
+            <label>Your Email</label>
+            <input type="email" placeholder="jane@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Project enquiry / Job opportunity / Collaboration" required>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me about what you're working on..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message ↗</button>
+        <p id="form-msg" style="font-size:0.85rem; color:var(--accent); display:none; margin-top:0.5rem;">✓ Message sent! I'll get back to you soon.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-copy">© 2026 <span>Okoth Stephen Ochieng'</span>. All rights reserved.</p>
+  <a href="#hero" class="back-top">↑ Back to top</a>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function downloadCV(e) {
+    e.preventDefault();
+    const cvContent = `OKOTH STEPHEN OCHIENG'\nFull-stack Biomedical Engineer\nNairobi, Kenya | okothstephen999@gmail.com | +254 768 477 160\n\nBIO\nBiomedical engineer (3 yrs) & product designer (2 yrs). Open to full-time roles, freelance, and biomedical instrumentation projects.\n\nEXPERIENCE\nBiomedical Engineer — Johnson & Johnson Biomedical Company (Jan 2022 – Present)\n- Led team of 4 engineers to build a real-time payment biomedical machine\n- Reduced workload by 40%\n\nEDUCATION\nBSc Computer Science — University of Nairobi (2022)\nDiploma in Biomedical Engineering — KMTC (2023)\n\nCERTIFICATIONS\nAWS Certified Developer\n\nSKILLS\nTechnical: React, Python, Sigma, SQL, Node.js, Adobe XD, Arduino, MCU\nSoft: Team Leadership, Problem Solving\nLanguages: English (fluent), Swahili (native), French (basic)`;
+    const blob = new Blob([cvContent], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'Okoth_Stephen_CV.txt'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function submitForm(e) {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    msg.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => msg.style.display = 'none', 5000);
+  }
+</script>
+</body>
+</html>
